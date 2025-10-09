@@ -6,6 +6,7 @@
     <title>NT GAMES</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style-mb.css">
     <style>
         body {
             background-color: #0d0d0d;
@@ -15,14 +16,12 @@
         .navbar {
             background-color: #1a1a1a;
         }
-      
         .nav-link {
             color: white !important;
         }
         .nav-link:hover {
             color: #ff0000 !important;
         }
-        /* Banner estilo cartão moderno no carrossel */
         .carousel-item img {
             border-radius: 24px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.5);
@@ -52,15 +51,7 @@
             background: none;
             padding: 0;
         }
-        @media (max-width: 768px) {
-            .carousel-caption {
-                padding: 16px 12px;
-                max-width: 90vw;
-            }
-            .carousel-item img {
-                max-height: 240px;
-            }
-        }
+        /* Removido: media queries mobile duplicadas, agora apenas em style-mb.css */
     </style>
 </head>
 <body>
@@ -96,10 +87,26 @@
             <div id="mobileMenuOverlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.6);z-index:2000;transition:opacity 0.3s;"></div>
             <nav id="mobileMenu" style="display:none;position:fixed;top:0;left:0;height:100vh;width:70vw;max-width:320px;background:#18191a;z-index:2100;box-shadow:2px 0 16px #000;transform:translateX(-100%);transition:transform 0.3s;">
                 <ul class="nav flex-column mt-5 ps-3">
-                    <li class="nav-item mb-3"><a class="nav-link px-3 text-white" href="#">PRÉ-VENDAS</a></li>
-                    <li class="nav-item mb-3"><a class="nav-link px-3 text-white" href="#">XBOX SERIES X|S</a></li>
-                    <li class="nav-item mb-3"><a class="nav-link px-3 text-white" href="#">XBOX ONE</a></li>
-                    <li class="nav-item mb-3"><a class="nav-link px-3 text-white" href="#">ASSINATURAS</a></li>
+                    
+                    <li class="nav-item mb-3 position-relative">
+                        <a class="nav-link px-3 text-white" href="#" id="mobileXboxSeriesBtn">XBOX SERIES X|S <i class="bi bi-chevron-down ms-1"></i></a>
+                        <ul class="mobile-submenu list-unstyled ps-4 mb-2" id="mobileXboxSeriesSub" style="display:none;">
+                            <li><a class="nav-link px-2 text-white" href="#">Ação</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">Aventura</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">Esportes</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">RPG</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item mb-3 position-relative">
+                        <a class="nav-link px-3 text-white" href="#" id="mobileXboxOneBtn">XBOX ONE <i class="bi bi-chevron-down ms-1"></i></a>
+                        <ul class="mobile-submenu list-unstyled ps-4 mb-2" id="mobileXboxOneSub" style="display:none;">
+                            <li><a class="nav-link px-2 text-white" href="#">Ação</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">Aventura</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">Esportes</a></li>
+                            <li><a class="nav-link px-2 text-white" href="#">RPG</a></li>
+                        </ul>
+                    </li>
+        
                 </ul>
             </nav>
         </div>
@@ -108,10 +115,24 @@
     <nav class="mainmenu" style="background:#111; position:relative;">
         <div class="container d-flex align-items-center position-relative">
             <ul class="nav justify-content-center py-2 fw-semibold mb-0 ms-lg-0 w-100">
-                <li class="nav-item"><a class="nav-link px-3 text-white" href="#">PRÉ-VENDAS</a></li>
-                <li class="nav-item"><a class="nav-link px-3 text-white" href="#">XBOX SERIES X|S</a></li>
-                <li class="nav-item"><a class="nav-link px-3 text-white" href="#">XBOX ONE</a></li>
-                <li class="nav-item"><a class="nav-link px-3 text-white" href="#">ASSINATURAS</a></li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link px-3 text-white dropdown-toggle" href="#" id="xboxSeriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">XBOX SERIES X|S</a>
+                    <ul class="dropdown-menu" aria-labelledby="xboxSeriesDropdown" style="min-width:200px;">
+                        <li><a class="dropdown-item" href="#">Ação</a></li>
+                        <li><a class="dropdown-item" href="#">Aventura</a></li>
+                        <li><a class="dropdown-item" href="#">Esportes</a></li>
+                        <li><a class="dropdown-item" href="#">RPG</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown position-static">
+                    <a class="nav-link px-3 text-white dropdown-toggle" href="#" id="xboxOneDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">XBOX ONE</a>
+                    <ul class="dropdown-menu" aria-labelledby="xboxOneDropdown" style="min-width:200px;">
+                        <li><a class="dropdown-item" href="#">Ação</a></li>
+                        <li><a class="dropdown-item" href="#">Aventura</a></li>
+                        <li><a class="dropdown-item" href="#">Esportes</a></li>
+                        <li><a class="dropdown-item" href="#">RPG</a></li>
+                    </ul>
+                </li>
             </ul>
         </div>
     </nav>
@@ -123,7 +144,7 @@
                     <div class="carousel-item active">
                         <div class="banner-hero d-flex flex-column flex-md-row align-items-center justify-content-between mx-auto">
                             <div class="banner-hero-text text-white p-4 p-md-5">
-                                <img src="logo.png" alt="Logo" class="mb-3 d-none d-md-block" style="max-width:180px;">
+                                <img src="LOGO.png" alt="Logo" class="mb-3 d-none d-md-block" style="max-width:180px;">
                                 <h1 class="display-3 fw-bold mb-2" style="letter-spacing:2px;">FC26</h1>
                                 <h2 class="fs-3 mb-3">NOVA TEMPORADA COMEÇA AQUI,<br>COM VOCÊ NO CONTROLE!</h2>
                                 <a href="#" class="btn btn-success btn-lg fw-bold px-5 py-3" style="font-size:1.5rem;background:#ff0000;color:#18191a;border:none;">COMPRE AGORA!</a>
@@ -152,115 +173,120 @@
                         </div>
                     </div>
                 </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </button>
+                
             </div>
         </div>
-        <style>
-        /* Banner hero estilo MEXGAME */
-        .banner-hero {
-            background: linear-gradient(120deg, #18191a 80%, #232f3e 100%);
-            border-radius: 32px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-            padding: 32px 48px;
-            max-width: 1200px;
-            min-height: 420px;
-            margin: 48px auto 32px auto;
-            width: 95vw;
-        }
-        .banner-hero-img {
-            width: 380px;
-            max-width: 90vw;
-            height: 380px;
-            object-fit: cover;
-            border-radius: 24px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-            background: #222;
-        }
-        .banner-hero-text h1, .banner-hero-text h2 {
-            text-shadow: 0 2px 8px #000;
-        }
-        @media (max-width: 992px) {
-            .banner-hero {
-                flex-direction: column !important;
-                padding: 16px 8px;
-                min-height: unset;
-            }
-            .banner-hero-img {
-                width: 90vw;
-                height: 220px;
-                margin: 0 auto;
-            }
-        }
-        @media (max-width: 576px) {
-            .banner-hero {
-                flex-direction: column !important;
-                padding: 0;
-                margin: 8px auto 8px auto;
-                min-height: unset;
-                background: none;
-                box-shadow: none;
-            }
-            .banner-hero-img {
-                width: 90vw !important;
-                max-width: 90vw !important;
-                height: 90vw !important;
-                min-width: 90vw !important;
-                min-height: 90vw !important;
-                aspect-ratio: 1/1 !important;
-                border-radius: 12px !important;
-                margin: 0 auto 0 auto !important;
-                box-shadow: none !important;
-                object-fit: cover !important;
-                display: block;
-            }
-            .banner-hero-text {
-                display: none !important;
-            }
-            .game-card-clean {
-                width: 96vw;
-                min-width: unset;
-                padding: 10px 2px 10px 2px;
-                margin-bottom: 12px;
-            }
-            .game-card-img-wrap {
-                width: 90vw;
-                height: 90vw;
-                max-width: 320px;
-                max-height: 320px;
-            }
-            .game-card-img-wrap img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-            .game-card-title {
-                font-size: 1rem;
-            }
-            .game-card-price {
-                font-size: 1.1rem;
-            }
-        }
-        </style>
+         <!-- Benefícios -->
+                <section class="benefits-bar py-3" style="background:#0d0d0d; border-bottom:1px solid #e70c0c;">
+                    <!-- Desktop -->
+                    <div class="container px-0 d-none d-md-flex" style="justify-content:center;background:#0d0d0d;">
+                        <div class="benefits-scroll d-flex flex-row flex-nowrap overflow-hidden justify-content-center mx-auto w-100" id="benefitsScroll" style="gap:18px;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;max-width:900px;">
+                            <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0" style="min-width:220px;">
+                                <i class="bi bi-truck" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                <div class="text-start">
+                                    <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Envio Digital</div>
+                                    <div style="font-size:0.97rem; color:#b0b0b0;">Por Whatsapp</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0" style="min-width:220px;">
+                                <i class="bi bi-star-fill" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                <div class="text-start">
+                                    <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Jogue hoje mesmo</div>
+                                    <div style="font-size:0.97rem; color:#b0b0b0;">Receba rápido e aproveite</div>
+                                </div>
+                            </div>
+                            <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0" style="min-width:220px;">
+                                <i class="bi bi-lock" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                <div class="text-start">
+                                    <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Compra 100% segura</div>
+                                    <div style="font-size:0.97rem; color:#b0b0b0;">com criptografia SSL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mobile -->
+                    <div class="container px-0 d-md-none" style="background:#0d0d0d;">
+                        <div class="benefits-carousel-wrapper position-relative" style="width:100%;height:90px;">
+                            <div class="benefits-carousel overflow-hidden w-100" style="height:90px;">
+                                <div class="benefits-carousel-inner d-flex justify-content-center align-items-center" id="benefitsCarouselInner" style="width:300vw;height:100%;transition:transform 0.5s cubic-bezier(.4,0,.2,1);will-change:transform;">
+                                    <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0 mx-auto" style="width:100vw;max-width:100vw;min-width:100vw;">
+                                        <i class="bi bi-truck" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                        <div class="text-start">
+                                            <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Envio Digital</div>
+                                            <div style="font-size:0.97rem; color:#b0b0b0;">Por Whatsapp</div>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0 mx-auto" style="width:100vw;max-width:100vw;min-width:100vw;">
+                                        <i class="bi bi-star-fill" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                        <div class="text-start">
+                                            <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Jogue hoje mesmo</div>
+                                            <div style="font-size:0.97rem; color:#b0b0b0;">Receba rápido e aproveite</div>
+                                        </div>
+                                    </div>
+                                    <div class="benefit-item d-flex align-items-center justify-content-center flex-shrink-0 mx-auto" style="width:100vw;max-width:100vw;min-width:100vw;">
+                                        <i class="bi bi-lock" style="font-size:1.7rem;color:#e42323;margin-right:10px;"></i>
+                                        <div class="text-start">
+                                            <div class="fw-bold" style="font-size:1.05rem; color:#fff;">Compra 100% segura</div>
+                                            <div style="font-size:0.97rem; color:#b0b0b0;">com criptografia SSL</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+<script>
+// Carrossel de benefícios mobile centralizado
+let benefitIndex = 0;
+const benefitsInner = document.getElementById('benefitsCarouselInner');
+const leftBtn = null;
+const rightBtn = null;
+const totalBenefits = 3;
+let autoPlayInterval;
+
+function updateBenefitsCarousel() {
+    if (benefitsInner) {
+        benefitsInner.style.transform = `translateX(-${benefitIndex * 100}vw)`;
+    }
+}
+
+function startAutoPlay() {
+    stopAutoPlay();
+    autoPlayInterval = setInterval(() => {
+        benefitIndex = (benefitIndex + 1) % totalBenefits;
+        updateBenefitsCarousel();
+    }, 3500);
+}
+function stopAutoPlay() {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+}
+
+if (benefitsInner) {
+    updateBenefitsCarousel();
+    startAutoPlay();
+    benefitsInner.addEventListener('mouseenter', stopAutoPlay);
+    benefitsInner.addEventListener('mouseleave', startAutoPlay);
+}
+</script>
+      
 
     <!-- Lançamentos -->
     <div class="container my-5">
         <h2 class="text-center mb-3" style="font-family: 'Poppins', sans-serif; font-weight:700;">Lançamentos</h2>
         <div class="row g-3 justify-content-center">
-            <div class="col-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <div class="col-6 col-md-4 col-lg-3 d-flex align-items-stretch justify-content-center">
                 <div class="game-card-modern p-2">
                     <div class="game-card-modern-img mb-2">
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1234320/header.jpg" alt="Green Hell" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">Green Hell – Xbox One / XS – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                       <button class="game-card-modern-btn mt-2 mx-auto">
+    <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+    <span style="color:#fff;font-size:1.05rem;margin-left:8px;white-space:nowrap;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -270,10 +296,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/397540/header.jpg" alt="Borderlands 4" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">Borderlands 4 – Xbox One – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                     <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -283,10 +312,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1277710/header.jpg" alt="Firefighting Simulator" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">PS4</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">PS4</div>
                     <div class="game-card-modern-title text-center">Firefighting Simulator – PS4 – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                      <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+    <span style="color:#fff;font-size:1.05rem;margin-left:8px;white-space:nowrap;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -296,10 +328,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg" alt="Hollow Knight" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">PS5</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">PS5</div>
                     <div class="game-card-modern-title text-center">Hollow Knight: Silksong – PS5 – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+<button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -312,10 +347,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg" alt="Red Dead Redemption 2" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">Red Dead Redemption 2 – Xbox One / XS – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                     <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -325,10 +363,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/379720/header.jpg" alt="DOOM Eternal" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">DOOM Eternal – Xbox Series X|S – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                      <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -338,10 +379,13 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg" alt="Stardew Valley" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">Stardew Valley – Xbox One – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                      <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
             </div>
@@ -351,22 +395,27 @@
                         <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/49520/header.jpg" alt="Borderlands 2" />
                     </div>
                     <div class="game-card-modern-stars text-center" style="color:#fff;font-size:1.1rem;">★★★★★</div>
-                    <div class="game-card-modern-console text-center" style="color:#b0ffb0;font-size:0.9rem;">XBOX</div>
+                    <div class="game-card-modern-console text-center" style="color:#e42323;font-size:0.9rem;">XBOX</div>
                     <div class="game-card-modern-title text-center">Borderlands 2 – Xbox One – Mídia Digital</div>
                     <div class="d-flex justify-content-center align-items-end flex-grow-1 w-100">
-                        <button class="game-card-modern-btn mt-2 mx-auto"><i class="bi bi-cart-plus"></i></button>
+                       <button class="game-card-modern-btn mt-2 mx-auto">
+  <i class="bi bi-cart-plus" style="color:#fff;font-size:1.15rem;"></i>
+  <span style="color:#fff;font-size:1.05rem;margin-left:8px;">Adicionar ao carrinho</span>
+</button>
                     </div>
                 </div>
+</div>
             </div>
-        </div>
+    </div>
     <style>
+
     .game-card-modern {
         background: #18191a;
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.14);
         width: 100%;
-        max-width: 150px;
-        min-height: 230px;
+        max-width: 210px;
+        min-height: 250px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -374,7 +423,7 @@
         position: relative;
         overflow: hidden;
         transition: box-shadow 0.2s;
-        padding: 10px 6px 10px 6px;
+        padding: 14px 10px 14px 10px;
     }
     .game-card-modern-img {
         width: 140px;
@@ -396,9 +445,9 @@
     }
     @media (min-width: 992px) {
         .game-card-modern {
-            max-width: 180px;
-            min-height: 270px;
-            padding: 16px 8px 16px 8px;
+            max-width: 240px;
+            min-height: 290px;
+            padding: 18px 16px 18px 16px;
         }
         .game-card-modern-img {
             width: 160px;
@@ -442,13 +491,14 @@
         text-align: center;
     }
     .game-card-modern-btn {
-        width: 38px;
-        height: 38px;
-        background: #232323;
-        color: #b0ffb0;
+        width: 100%;
+        min-width: 120px;
+        height: 40px;
+        background: #e42323;
+        color: #fff;
         border: none;
-        border-radius: 50%;
-        font-size: 1.2rem;
+        border-radius: 12px;
+        font-size: 1.08rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -456,37 +506,24 @@
         transition: background 0.2s, color 0.2s, box-shadow 0.2s;
         position: relative;
         bottom: 0;
+        font-weight: 600;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        letter-spacing: 0.01em;
+        cursor: pointer;
     }
     .game-card-modern-btn:hover, .game-card-modern-btn:focus {
-        background: #b0ffb0;
-        color: #232323;
-        box-shadow: 0 0 0 0.15rem #b0ffb055;
+        background: #b80000;
+        color: #fff;
+        box-shadow: 0 0 0 0.12rem #e4232340;
     }
     .game-card-modern-btn:hover, .game-card-modern-btn:focus {
-        background: #b0ffb0;
+        background: #dd2727;
         color: #232323;
-        box-shadow: 0 0 0 0.15rem #b0ffb055;
+        box-shadow: 0 0 0 0.15rem #ffb0b055;
     }
-    @media (max-width: 576px) {
-        .game-card-modern-img {
-            width: 70px;
-            height: 80px;
-        }
-        .game-card-modern {
-            max-width: 120px;
-            min-height: 180px;
-            padding: 6px 2px 6px 2px;
-        }
-        .game-card-modern-title {
-            font-size: 0.82rem;
-            min-height: 24px;
-        }
-        .game-card-modern-btn {
-            font-size: 0.82rem;
-            padding: 5px 0;
-        }
-    }
-</style>
+    /* Removido: media queries mobile duplicadas, agora apenas em style-mb.css */
+    </style>
 
 <script>
 // Animação do menu hamburguer mobile
@@ -509,6 +546,25 @@ if(menuBtn && mobileMenu && overlay) {
         }, 300);
     });
 }
+// Submenu mobile toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileXboxSeriesBtn = document.getElementById('mobileXboxSeriesBtn');
+    const mobileXboxSeriesSub = document.getElementById('mobileXboxSeriesSub');
+    const mobileXboxOneBtn = document.getElementById('mobileXboxOneBtn');
+    const mobileXboxOneSub = document.getElementById('mobileXboxOneSub');
+    if(mobileXboxSeriesBtn && mobileXboxSeriesSub) {
+        mobileXboxSeriesBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            mobileXboxSeriesSub.style.display = mobileXboxSeriesSub.style.display === 'none' ? 'block' : 'none';
+        });
+    }
+    if(mobileXboxOneBtn && mobileXboxOneSub) {
+        mobileXboxOneBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            mobileXboxOneSub.style.display = mobileXboxOneSub.style.display === 'none' ? 'block' : 'none';
+        });
+    }
+});
 </script>
 
 <style>
